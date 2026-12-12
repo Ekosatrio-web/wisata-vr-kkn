@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Peta Wisata | Agroforestri Dangilo
+    </title>
+
+    <meta
+        name="description"
+        content="Peta interaktif dan titik Virtual Tour 360° Agroforestri Dangilo."
+    >
+
+    <!-- Google Font -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- CSS utama -->
+
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+
+</head>
+
+<body
+    data-title-key="meta_map_title"
+    data-description-key="meta_map_description"
+>
+
+    <!-- Tombol kembali -->
+
+    <a
+        href="index.html"
+        class="back-btn"
+        data-i18n="back_home"
+    >
+        ← Kembali ke Beranda
+    </a>
+
+    <!-- Tombol bahasa -->
+
+    <div
+        class="page-language-switcher language-switcher"
+        aria-label="Pilihan bahasa"
+    >
+
+        <button
+            type="button"
+            class="language-button"
+            data-language="id"
+            aria-label="Gunakan Bahasa Indonesia"
+        >
+            ID
+        </button>
+
+        <button
+            type="button"
+            class="language-button"
+            data-language="en"
+            aria-label="Use English"
+        >
+            EN
+        </button>
+
+    </div>
+
+    <!-- Peta wisata -->
+
+    <section class="map-section">
+
+        <div class="container">
+
+            <h1 data-i18n="map_title">
+                Peta Wisata Agroforestri Dangilo
+            </h1>
+
+            <p
+                class="subtitle"
+                data-i18n="map_description"
+            >
+                Pilih salah satu nomor pada peta,
+                baca informasinya, lalu mulai Virtual Tour.
+            </p>
+
+            <div class="map-box">
+
+                <img
+                    src="images/map.jpeg"
+                    alt="Peta Wisata Agroforestri Dangilo"
+                    data-i18n-alt="map_image_alt"
+                >
+
+                <!-- Titik 1: Gerbang -->
+
+                <button
+                    type="button"
+                    class="marker marker1"
+                    data-location="gate"
+                    aria-label="Pilih Gerbang Agroforestri Dangilo"
+                    data-i18n-aria-label="map_marker_gate"
+                >
+                    1
+                </button>
+
+                <!-- Titik 2: Posko -->
+
+                <button
+                    type="button"
+                    class="marker marker2"
+                    data-location="post"
+                    aria-label="Pilih Posko Informasi"
+                    data-i18n-aria-label="map_marker_post"
+                >
+                    2
+                </button>
+
+                <!-- Titik 3: Kebun Bunga -->
+
+                <button
+                    type="button"
+                    class="marker marker3"
+                    data-location="flower"
+                    aria-label="Pilih Kebun Bunga"
+                    data-i18n-aria-label="map_marker_flower"
+                >
+                    3
+                </button>
+
+                <!-- Titik 4: Kebun Sayur -->
+
+                <button
+                    type="button"
+                    class="marker marker4"
+                    data-location="vegetable"
+                    aria-label="Pilih Kebun Sayur"
+                    data-i18n-aria-label="map_marker_vegetable"
+                >
+                    4
+                </button>
+
+                <!-- Titik 5: Gazebo -->
+
+                <button
+                    type="button"
+                    class="marker marker5"
+                    data-location="gazebo"
+                    aria-label="Pilih Gazebo"
+                    data-i18n-aria-label="map_marker_gazebo"
+                >
+                    5
+                </button>
+
+                <!-- Titik 6: Area Jagung -->
+
+                <button
+                    type="button"
+                    class="marker marker6"
+                    data-location="corn"
+                    aria-label="Pilih Area Jagung"
+                    data-i18n-aria-label="map_marker_corn"
+                >
+                    6
+                </button>
+
+                <!-- Titik 7: Sirkuit Balap -->
+
+                <button
+                    type="button"
+                    class="marker marker7"
+                    data-location="track"
+                    aria-label="Pilih Sirkuit Balap"
+                    data-i18n-aria-label="map_marker_track"
+                >
+                    7
+                </button>
+
+                <!-- Titik 8: Kebun Pepaya -->
+
+                <button
+                    type="button"
+                    class="marker marker8"
+                    data-location="papaya"
+                    aria-label="Pilih Kebun Pepaya"
+                    data-i18n-aria-label="map_marker_papaya"
+                >
+                    8
+                </button>
+
+            </div>
+
+            <!-- Kartu informasi lokasi -->
+
+            <div
+                class="info-card"
+                aria-live="polite"
+            >
+
+                <h2
+                    id="location-title"
+                    data-i18n="map_select_title"
+                >
+                    📍 Pilih Lokasi
+                </h2>
+
+                <p
+                    id="location-desc"
+                    data-i18n="map_select_desc"
+                >
+                    Silakan pilih salah satu nomor pada peta.
+                </p>
+
+                <div class="info-action">
+
+                    <a
+                        href="#"
+                        id="tourBtn"
+                        class="btn-tour is-disabled"
+                        aria-disabled="true"
+                        data-i18n="map_start_tour"
+                    >
+                        🌍 Mulai Virtual Tour
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- JavaScript utama -->
+
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>

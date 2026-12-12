@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Agroforestri Dangilo | Smart Tourism</title>
+
+    <meta
+        name="description"
+        content="Website Smart Tourism Agroforestri Dangilo dengan informasi wisata, aktivitas, kuliner, buku tamu, ulasan pengunjung, dan Virtual Tour 360 derajat."
+    >
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- CSS Utama -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- AOS Animation -->
+    <link
+        href="https://unpkg.com/aos@2.3.4/dist/aos.css"
+        rel="stylesheet"
+    >
+</head>
+
+<body
+    data-title-key="meta_index_title"
+    data-description-key="meta_index_description"
+>
+
+    <!-- ================= LOADING ================= -->
+
+    <div
+        id="loading-screen"
+        role="status"
+        aria-live="polite"
+    >
+        <div class="loading-content">
+
+            <h1>Agroforestri Dangilo</h1>
+
+            <p data-i18n="loading_tagline">
+                Smart Tourism & Virtual Tour 360°
+            </p>
+
+            <div
+                class="loader"
+                aria-hidden="true"
+            ></div>
+
+        </div>
+    </div>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav
+        class="smart-nav"
+        id="smartNav"
+        aria-label="Navigasi utama"
+    >
+
+        <a
+            href="index.html"
+            class="smart-brand"
+        >
+            <span aria-hidden="true">🌿</span>
+            <span>Agroforestri Smart Tourism</span>
+        </a>
+
+        <ul id="navMenu">
+
+            <li>
+                <a
+                    href="#home"
+                    data-i18n="nav_home"
+                >
+                    Beranda
+                </a>
+            </li>
+
+            <li>
+                <a
+                    href="#about"
+                    data-i18n="nav_about"
+                >
+                    Tentang
+                </a>
+            </li>
+
+            <li>
+                <a
+                    href="#informasi"
+                    data-i18n="nav_information"
+                >
+                    Informasi
+                </a>
+            </li>
+
+            <li>
+                <a
+                    href="#aktivitas"
+                    data-i18n="nav_activities"
+                >
+                    Aktivitas
+                </a>
+            </li>
+
+            <li>
+                <a
+                    href="katalog.html"
+                    data-i18n="nav_culinary"
+                >
+                    Katalog Kuliner
+                </a>
+            </li>
+
+            <li>
+                <a
+                    href="#buku-tamu"
+                    data-i18n="nav_guestbook"
+                >
+                    Buku Tamu
+                </a>
+            </li>
+
+            <li>
+                <a
+                    href="galeri.html"
+                    data-i18n="nav_gallery"
+                >
+                    Galeri
+                </a>
+            </li>
+
+            <li>
+                <a
+                    href="map.html"
+                    data-i18n="nav_virtual_tour"
+                >
+                    Virtual Tour
+                </a>
+            </li>
+
+            <li>
+                <a
+                    href="kontak.html"
+                    data-i18n="nav_contact"
+                >
+                    Kontak
+                </a>
+            </li>
+
+        </ul>
+
+        <div class="nav-actions">
+
+            <div
+                class="language-switcher"
+                aria-label="Pilihan bahasa"
+            >
+
+                <button
+                    type="button"
+                    class="language-button"
+                    data-language="id"
+                    aria-label="Gunakan Bahasa Indonesia"
+                >
+                    ID
+                </button>
+
+                <button
+                    type="button"
+                    class="language-button"
+                    data-language="en"
+                    aria-label="Use English"
+                >
+                    EN
+                </button>
+
+            </div>
+
+            <button
+                id="menuToggle"
+                class="menu-toggle"
+                type="button"
+                aria-label="Buka menu"
+                aria-expanded="false"
+                data-i18n-aria-label="menu_open"
+            >
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+        </div>
+
+    </nav>
+
+    <!-- ================= HERO ================= -->
+
+    <section
+        id="home"
+        class="hero"
+    >
+
+        <video
+            autoplay
+            muted
+            loop
+            playsinline
+            class="hero-video"
+        >
+            <source
+                src="images/hero.mp4"
+                type="video/mp4"
+            >
+        </video>
+
+        <div class="overlay"></div>
+
+        <div
+            class="hero-content"
+            data-aos="fade-up"
+        >
+
+            <span
+                class="hero-badge"
+                data-i18n="hero_badge"
+            >
+                Wisata Agroforestri di Bojonegoro
+            </span>
+
+            <h1 data-i18n="hero_title">
+                Agroforestri Dangilo
+            </h1>
+
+            <p data-i18n="hero_description">
+                Nikmati suasana pedesaan, wisata petik hasil kebun,
+                aktivitas petualangan, kuliner lokal, dan eksplorasi
+                kawasan melalui Virtual Tour 360°.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a
+                    href="map.html"
+                    class="btn-tour"
+                    data-i18n="hero_virtual_tour"
+                >
+                    🌍 Mulai Virtual Tour
+                </a>
+
+                <a
+                    href="https://maps.google.com/?q=Agroforestri+Dangilo+Bojonegoro"
+                    class="btn-transparent"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-i18n="hero_location"
+                >
+                    📍 Buka Lokasi
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= INFORMASI CEPAT ================= -->
+
+    <section
+        id="informasi"
+        class="quick-information"
+    >
+
+        <div class="container quick-information-grid">
+
+            <article
+                class="quick-information-card"
+                data-aos="fade-up"
+            >
+                <span
+                    class="quick-information-icon"
+                    aria-hidden="true"
+                >
+                    🕘
+                </span>
+
+                <div>
+                    <h2 data-i18n="opening_hours_title">
+                        Jam Operasional
+                    </h2>
+
+                    <p data-i18n="opening_hours_value">
+                        Setiap hari pukul 09.00–18.00 WIB
+                    </p>
+                </div>
+            </article>
+
+            <article
+                class="quick-information-card"
+                data-aos="fade-up"
+                data-aos-delay="100"
+            >
+                <span
+                    class="quick-information-icon"
+                    aria-hidden="true"
+                >
+                    🎟️
+                </span>
+
+                <div>
+                    <h2 data-i18n="entrance_fee_title">
+                        Tiket Masuk
+                    </h2>
+
+                    <p data-i18n="entrance_fee_value">
+                        Saat ini belum dikenakan biaya masuk
+                    </p>
+                </div>
+            </article>
+
+            <article
+                class="quick-information-card"
+                data-aos="fade-up"
+                data-aos-delay="200"
+            >
+                <span
+                    class="quick-information-icon"
+                    aria-hidden="true"
+                >
+                    🅿️
+                </span>
+
+                <div>
+                    <h2 data-i18n="parking_fee_title">
+                        Biaya Parkir
+                    </h2>
+
+                    <p data-i18n="parking_fee_value">
+                        Saat ini belum dikenakan biaya parkir
+                    </p>
+                </div>
+            </article>
+
+            <article
+                class="quick-information-card"
+                data-aos="fade-up"
+                data-aos-delay="300"
+            >
+                <span
+                    class="quick-information-icon"
+                    aria-hidden="true"
+                >
+                    📍
+                </span>
+
+                <div>
+                    <h2 data-i18n="location_title">
+                        Lokasi
+                    </h2>
+
+                    <p data-i18n="location_value">
+                        Desa Hargomulyo, Kecamatan Kedewan
+                    </p>
+                </div>
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- ================= TENTANG ================= -->
+
+    <section
+        id="about"
+        class="about smart-section"
+    >
+
+        <div class="container">
+
+            <div
+                class="smart-title"
+                data-aos="fade-up"
+            >
+                <span
+                    class="smart-label"
+                    data-i18n="about_label"
+                >
+                    Mengenal destinasi
+                </span>
+
+                <h2 data-i18n="about_title">
+                    Tentang Agroforestri Dangilo
+                </h2>
+
+                <p data-i18n="about_subtitle">
+                    Destinasi rintisan yang menggabungkan pertanian,
+                    wisata alam, kegiatan masyarakat, dan pengalaman
+                    petualangan.
+                </p>
+            </div>
+
+            <div class="about-content">
+
+                <div
+                    class="about-image"
+                    data-aos="fade-right"
+                >
+                    <img
+                        src="images/agro1.jpeg"
+                        alt="Kawasan Agroforestri Dangilo"
+                        data-i18n-alt="about_image_alt"
+                    >
+
+                    <div
+                        class="about-year"
+                        data-i18n="about_year"
+                    >
+                        Mulai dirintis tahun 2025
+                    </div>
+                </div>
+
+                <div
+                    class="about-text"
+                    data-aos="fade-left"
+                >
+
+                    <p data-i18n="about_paragraph_1">
+                        Gagasan Agroforestri Dangilo berawal dari
+                        pertemuan dengan pihak HKTI atau Himpunan
+                        Kerukunan Tani Indonesia. Dalam pertemuan
+                        tersebut disampaikan bahwa masyarakat perkotaan
+                        semakin tertarik mencari pengalaman wisata di
+                        desa dan kawasan perkampungan.
+                    </p>
+
+                    <p data-i18n="about_paragraph_2">
+                        Kawasan ini mulai dirintis sekitar Maret atau
+                        April 2025. Sebelumnya, lahan tersebut merupakan
+                        kawasan hutan yang sudah tidak banyak memiliki
+                        tanaman keras dan dimanfaatkan masyarakat sebagai
+                        kebun jagung.
+                    </p>
+
+                    <p data-i18n="about_paragraph_3">
+                        Pengembangan diprakarsai oleh Suwanto yang dikenal
+                        sebagai Mbah Mus, bersama tim, tokoh masyarakat,
+                        dan warga Dusun Dangilo.
+                    </p>
+
+                    <p data-i18n="about_paragraph_4">
+                        Tujuan utamanya adalah menghadirkan destinasi
+                        wisata berbasis agroforestri dengan kegiatan
+                        petik buah, petik sayur, wisata alam, dan
+                        pemberdayaan masyarakat.
+                    </p>
+
+                    <div class="about-highlight">
+
+                        <strong data-i18n="about_highlight_title">
+                            Perkembangan penting:
+                        </strong>
+
+                        <span data-i18n="about_highlight_text">
+                            Agroforestri Dangilo mulai mendapatkan perhatian
+                            dan dukungan dari Pemerintah Kabupaten serta
+                            Dinas Pariwisata dan Kebudayaan.
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= STATISTIK ================= -->
+
+    <section class="smart-statistics">
+
+        <div class="container smart-statistics-grid">
+
+            <article
+                class="smart-statistic-card"
+                data-aos="zoom-in"
+            >
+                <strong>2025</strong>
+
+                <span data-i18n="stat_year">
+                    Tahun mulai dikembangkan
+                </span>
+            </article>
+
+            <article
+                class="smart-statistic-card"
+                data-aos="zoom-in"
+                data-aos-delay="100"
+            >
+                <strong>1.000</strong>
+
+                <span data-i18n="stat_plants">
+                    Program jenis tanaman
+                </span>
+            </article>
+
+            <article
+                class="smart-statistic-card"
+                data-aos="zoom-in"
+                data-aos-delay="200"
+            >
+                <strong>8</strong>
+
+                <span data-i18n="stat_tour_points">
+                    Titik Virtual Tour
+                </span>
+            </article>
+
+            <article
+                class="smart-statistic-card"
+                data-aos="zoom-in"
+                data-aos-delay="300"
+            >
+                <strong data-i18n="stat_days_value">
+                    7 Hari
+                </strong>
+
+                <span data-i18n="stat_days_label">
+                    Buka setiap minggu
+                </span>
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- ================= AKTIVITAS ================= -->
+
+    <section
+        id="aktivitas"
+        class="smart-activities smart-section"
+    >
+
+        <div class="container">
+
+            <div
+                class="smart-title"
+                data-aos="fade-up"
+            >
+                <span
+                    class="smart-label"
+                    data-i18n="activities_label"
+                >
+                    Pilihan pengalaman
+                </span>
+
+                <h2 data-i18n="activities_title">
+                    Aktivitas dan Tarif Wisata
+                </h2>
+
+                <p data-i18n="activities_subtitle">
+                    Nikmati aktivitas edukatif, santai, maupun
+                    petualangan di Agroforestri Dangilo.
+                </p>
+            </div>
+
+            <div class="smart-activity-grid">
+
+                <article
+                    class="smart-activity-card"
+                    data-aos="fade-up"
+                >
+                    <span
+                        class="smart-activity-icon"
+                        aria-hidden="true"
+                    >
+                        🍆
+                    </span>
+
+                    <h3 data-i18n="activity_eggplant_title">
+                        Petik Terong
+                    </h3>
+
+                    <p data-i18n="activity_eggplant_desc">
+                        Pengalaman memetik terong langsung dari kebun
+                        yang menjadi ciri khas kawasan.
+                    </p>
+
+                    <div class="smart-price">
+                        Rp10.000
+                        <small data-i18n="price_per_person">
+                            /orang
+                        </small>
+                    </div>
+                </article>
+
+                <article
+                    class="smart-activity-card"
+                    data-aos="fade-up"
+                    data-aos-delay="100"
+                >
+                    <span
+                        class="smart-activity-icon"
+                        aria-hidden="true"
+                    >
+                        🏍️
+                    </span>
+
+                    <h3>ATV</h3>
+
+                    <p data-i18n="activity_atv_desc">
+                        Aktivitas berkendara untuk menikmati pengalaman
+                        petualangan di kawasan wisata.
+                    </p>
+
+                    <div class="smart-price">
+                        Rp10.000
+                        <small data-i18n="price_three_laps">
+                            /orang, 3 putaran
+                        </small>
+                    </div>
+                </article>
+
+                <article
+                    class="smart-activity-card"
+                    data-aos="fade-up"
+                    data-aos-delay="200"
+                >
+                    <span
+                        class="smart-activity-icon"
+                        aria-hidden="true"
+                    >
+                        🏁
+                    </span>
+
+                    <h3 data-i18n="activity_trail_title">
+                        Trail
+                    </h3>
+
+                    <p data-i18n="activity_trail_desc">
+                        Pengalaman berkendara di area luar ruang dengan
+                        lintasan yang telah disiapkan.
+                    </p>
+
+                    <div class="smart-price">
+                        Rp10.000
+                        <small data-i18n="price_three_laps">
+                            /orang, 3 putaran
+                        </small>
+                    </div>
+                </article>
+
+                <article
+                    class="smart-activity-card smart-activity-featured"
+                    data-aos="fade-up"
+                    data-aos-delay="300"
+                >
+                    <span
+                        class="featured-label"
+                        data-i18n="featured_package"
+                    >
+                        Paket Unggulan
+                    </span>
+
+                    <span
+                        class="smart-activity-icon"
+                        aria-hidden="true"
+                    >
+                        🚙
+                    </span>
+
+                    <h3 data-i18n="activity_jeep_title">
+                        Jeep Explorasi
+                    </h3>
+
+                    <p data-i18n="activity_jeep_desc">
+                        Perjalanan menjelajahi potensi alam, budaya,
+                        dan sejarah lokal di kawasan Kedewan.
+                    </p>
+
+                    <div class="smart-price">
+                        Rp175.000
+                        <small>/pax</small>
+                    </div>
+
+                    <p
+                        class="jeep-capacity"
+                        data-i18n="activity_jeep_capacity"
+                    >
+                        Maksimal 4 pax per Jeep • Durasi ±1,5 jam
+                    </p>
+                </article>
+
+            </div>
+
+            <p
+                class="price-warning"
+                data-i18n="price_warning"
+            >
+                Harga dan ketersediaan aktivitas dapat berubah.
+                Silakan menghubungi pengelola sebelum berkunjung.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- ================= JEEP ================= -->
+
+    <section class="jeep-package">
+
+        <div class="container jeep-package-grid">
+
+            <div
+                class="jeep-package-content"
+                data-aos="fade-right"
+            >
+                <span
+                    class="smart-label light-label"
+                    data-i18n="jeep_label"
+                >
+                    Paket wisata petualangan
+                </span>
+
+                <h2 data-i18n="jeep_title">
+                    Jeep Explorasi Kedewan
+                </h2>
+
+                <p data-i18n="jeep_description">
+                    Jelajahi potensi alam, budaya, dan sejarah lokal
+                    melalui perjalanan sekitar 1 jam 30 menit.
+                </p>
+
+                <ol class="jeep-route">
+                    <li>Agroforestri Dangilo</li>
+
+                    <li data-i18n="jeep_route_museum">
+                        Museum Geopark
+                    </li>
+
+                    <li data-i18n="jeep_route_viewpoint">
+                        Gardu Pandang
+                    </li>
+
+                    <li data-i18n="jeep_route_oilwell">
+                        Sumur Minyak Tradisional
+                    </li>
+
+                    <li data-i18n="jeep_route_return">
+                        Kembali ke Agroforestri Dangilo
+                    </li>
+                </ol>
+
+                <a
+                    href="#"
+                    class="white-button"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-wa-number="6285735309832"
+                    data-wa-id="Halo, saya ingin melakukan reservasi Paket Jeep Explorasi Agroforestri Dangilo. Mohon informasi jadwal dan ketersediaannya."
+                    data-wa-en="Hello, I would like to reserve the Dangilo Agroforestry Jeep Exploration Package. Please share the available schedule and booking information."
+                    data-i18n="jeep_reservation_button"
+                >
+                    💬 Reservasi Jeep
+                </a>
+            </div>
+
+            <div
+                class="jeep-included"
+                data-aos="fade-left"
+            >
+                <h3 data-i18n="jeep_included_title">
+                    Sudah termasuk
+                </h3>
+
+                <ul>
+                    <li data-i18n="jeep_included_driver">
+                        ✓ Sopir profesional
+                    </li>
+
+                    <li data-i18n="jeep_included_guide">
+                        ✓ Pemandu wisata
+                    </li>
+
+                    <li data-i18n="jeep_included_ticket">
+                        ✓ Tiket masuk Museum Geopark
+                    </li>
+
+                    <li data-i18n="jeep_included_selfie">
+                        ✓ Spot swafoto Gardu Pandang
+                    </li>
+
+                    <li data-i18n="jeep_included_oilwell">
+                        ✓ Eksplorasi sumur minyak tradisional
+                    </li>
+                </ul>
+
+                <div
+                    class="jeep-story"
+                    data-i18n="jeep_story"
+                >
+                    Rute perjalanan juga memperkenalkan cerita kawasan,
+                    termasuk Bukit Jolayaran, Bukit Piring,
+                    dan Suku Kalang.
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= TANAMAN ================= -->
+
+    <section class="smart-plants smart-section">
+
+        <div class="container">
+
+            <div
+                class="smart-title"
+                data-aos="fade-up"
+            >
+                <span
+                    class="smart-label"
+                    data-i18n="plants_label"
+                >
+                    Wisata edukasi
+                </span>
+
+                <h2 data-i18n="plants_title">
+                    Tanaman dan Satwa di Kawasan
+                </h2>
+
+                <p data-i18n="plants_subtitle">
+                    Tanah diolah dengan pupuk dan sekam sebelum
+                    penanaman agar berbagai tanaman dapat tumbuh
+                    dengan baik.
+                </p>
+            </div>
+
+            <div class="smart-plant-grid">
+
+                <article
+                    class="smart-plant-card"
+                    data-aos="fade-up"
+                >
+                    <span aria-hidden="true">🥭</span>
+
+                    <h3 data-i18n="fruit_trees_title">
+                        Pohon Buah
+                    </h3>
+
+                    <p data-i18n="fruit_trees_desc">
+                        Alpukat, mangga, belimbing, pepaya, jambu,
+                        dan berbagai tanaman buah lainnya.
+                    </p>
+                </article>
+
+                <article
+                    class="smart-plant-card"
+                    data-aos="fade-up"
+                    data-aos-delay="100"
+                >
+                    <span aria-hidden="true">🌾</span>
+
+                    <h3 data-i18n="farm_crops_title">
+                        Tanaman Pertanian
+                    </h3>
+
+                    <p data-i18n="farm_crops_desc">
+                        Jagung, padi gogo, tomat, terong, cabai,
+                        serta tanaman sayur lainnya.
+                    </p>
+                </article>
+
+                <article
+                    class="smart-plant-card"
+                    data-aos="fade-up"
+                    data-aos-delay="200"
+                >
+                    <span aria-hidden="true">🐦</span>
+
+                    <h3 data-i18n="local_wildlife_title">
+                        Satwa Lokal
+                    </h3>
+
+                    <p data-i18n="local_wildlife_desc">
+                        Burung perkutut, kutilang, puyuh,
+                        ayam hutan, bajing, dan satwa lainnya.
+                    </p>
+                </article>
+
+            </div>
+
+            <div
+                class="signature-plant"
+                data-aos="fade-up"
+            >
+                <span
+                    class="signature-plant-icon"
+                    aria-hidden="true"
+                >
+                    🍆
+                </span>
+
+                <div>
+                    <span
+                        class="smart-label"
+                        data-i18n="signature_label"
+                    >
+                        Ciri khas kawasan
+                    </span>
+
+                    <h3 data-i18n="signature_title">
+                        Kebun Terong
+                    </h3>
+
+                    <p data-i18n="signature_desc">
+                        Sejak awal pengembangan, kebun terong menjadi
+                        identitas utama yang sering dipromosikan melalui
+                        media sosial Agroforestri Dangilo.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= KULINER ================= -->
+
+    <section
+        id="kuliner"
+        class="smart-culinary smart-section"
+    >
+
+        <div class="container">
+
+            <div
+                class="smart-title"
+                data-aos="fade-up"
+            >
+                <span
+                    class="smart-label"
+                    data-i18n="culinary_label"
+                >
+                    Produk masyarakat
+                </span>
+
+                <h2 data-i18n="culinary_title">
+                    Kuliner Khas Kedewan
+                </h2>
+
+                <p data-i18n="culinary_subtitle">
+                    Nikmati pilihan makanan dan minuman lokal
+                    yang tersedia melalui area UMKM.
+                </p>
+            </div>
+
+            <div class="culinary-grid">
+
+                <article class="culinary-card">
+                    <div>
+                        <h3>Segotri</h3>
+                        <p data-i18n="segotri_desc">
+                            Sego Gulung Sambel Teri
+                        </p>
+                    </div>
+                    <strong>Rp10.000</strong>
+                </article>
+
+                <article class="culinary-card">
+                    <div>
+                        <h3>Segoro</h3>
+                        <p data-i18n="segoro_desc">
+                            Sego Gulung Opor Ayam Kampung
+                        </p>
+                    </div>
+                    <strong>Rp20.000</strong>
+                </article>
+
+                <article class="culinary-card">
+                    <div>
+                        <h3>Segowek</h3>
+                        <p data-i18n="segowek_desc">
+                            Sego Gulung Jangan Kluwek
+                        </p>
+                    </div>
+                    <strong>Rp20.000</strong>
+                </article>
+
+                <article class="culinary-card">
+                    <div>
+                        <h3>Alpugan</h3>
+                        <p data-i18n="alpugan_desc">
+                            Es Alpukat Degan
+                        </p>
+                    </div>
+                    <strong>Rp15.000</strong>
+                </article>
+
+                <article class="culinary-card">
+                    <div>
+                        <h3>Es Nanas Dewo</h3>
+                        <p data-i18n="pineapple_drink_desc">
+                            Minuman segar khas lokal
+                        </p>
+                    </div>
+                    <strong>Rp10.000</strong>
+                </article>
+
+                <article class="culinary-card">
+                    <div>
+                        <h3>Kopi Dewa Beji</h3>
+                        <p data-i18n="coffee_desc">
+                            Kopi lokal Kedewan
+                        </p>
+                    </div>
+                    <strong>Rp5.000</strong>
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= MASYARAKAT ================= -->
+
+    <section class="community-section smart-section">
+
+        <div class="container community-grid">
+
+            <div
+                class="community-content"
+                data-aos="fade-right"
+            >
+                <span
+                    class="smart-label"
+                    data-i18n="community_label"
+                >
+                    Pengelolaan berbasis masyarakat
+                </span>
+
+                <h2 data-i18n="community_title">
+                    Dikembangkan Bersama Warga
+                </h2>
+
+                <p data-i18n="community_paragraph_1">
+                    Agroforestri Dangilo dikelola oleh tim internal
+                    yang melibatkan tokoh masyarakat dan warga
+                    Dusun Dangilo.
+                </p>
+
+                <p data-i18n="community_paragraph_2">
+                    Masyarakat dilibatkan dalam berbagai kegiatan,
+                    termasuk peresmian kawasan dan penanaman pohon buah.
+                </p>
+
+                <p data-i18n="community_paragraph_3">
+                    Perhutani mendukung dan mendampingi pengembangan,
+                    termasuk upaya kerja sama melalui PKS atau
+                    Perjanjian Kerja Sama.
+                </p>
+            </div>
+
+            <div
+                class="community-list"
+                data-aos="fade-left"
+            >
+
+                <article>
+                    <span aria-hidden="true">🤝</span>
+
+                    <div>
+                        <h3 data-i18n="collaboration_title">
+                            Kolaborasi
+                        </h3>
+
+                        <p data-i18n="collaboration_desc">
+                            Pengelola, masyarakat, Perhutani,
+                            dan pemerintah bekerja bersama.
+                        </p>
+                    </div>
+                </article>
+
+                <article>
+                    <span aria-hidden="true">🌱</span>
+
+                    <div>
+                        <h3 data-i18n="participation_title">
+                            Partisipasi Warga
+                        </h3>
+
+                        <p data-i18n="participation_desc">
+                            Warga terlibat dalam kegiatan penanaman
+                            dan pengembangan kawasan.
+                        </p>
+                    </div>
+                </article>
+
+                <article>
+                    <span aria-hidden="true">🛍️</span>
+
+                    <div>
+                        <h3 data-i18n="umkm_title">
+                            Pemberdayaan UMKM
+                        </h3>
+
+                        <p data-i18n="umkm_desc">
+                            Produk lokal diperkenalkan dan dipasarkan
+                            kepada wisatawan.
+                        </p>
+                    </div>
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= FASILITAS ================= -->
+
+    <section class="facility-section smart-section">
+
+        <div class="container">
+
+            <div
+                class="smart-title"
+                data-aos="fade-up"
+            >
+                <span
+                    class="smart-label"
+                    data-i18n="facility_label"
+                >
+                    Kawasan dalam tahap rintisan
+                </span>
+
+                <h2 data-i18n="facility_title">
+                    Fasilitas dan Rencana Pengembangan
+                </h2>
+
+                <p data-i18n="facility_subtitle">
+                    Pengelola terus meningkatkan layanan dan fasilitas
+                    agar pengalaman wisata semakin lengkap.
+                </p>
+            </div>
+
+            <div class="facility-grid">
+
+                <article
+                    class="facility-card current-facility"
+                    data-aos="fade-right"
+                >
+                    <h3 data-i18n="available_facilities_title">
+                        Sudah tersedia
+                    </h3>
+
+                    <ul>
+                        <li data-i18n="facility_atv">
+                            ATV dan trail
+                        </li>
+
+                        <li data-i18n="facility_jeep">
+                            Paket Jeep Explorasi
+                        </li>
+
+                        <li data-i18n="facility_umkm">
+                            Kedai dan area UMKM
+                        </li>
+
+                        <li data-i18n="facility_garden">
+                            Kebun dan aktivitas petik hasil agro
+                        </li>
+
+                        <li data-i18n="facility_photo">
+                            Taman depan dan spot foto
+                        </li>
+                    </ul>
+                </article>
+
+                <article
+                    class="facility-card future-facility"
+                    data-aos="fade-left"
+                >
+                    <h3 data-i18n="future_facilities_title">
+                        Rencana pengembangan
+                    </h3>
+
+                    <ul>
+                        <li data-i18n="future_fishing">
+                            Kolam pancing
+                        </li>
+
+                        <li data-i18n="future_pool">
+                            Kolam renang anak-anak
+                        </li>
+
+                        <li data-i18n="future_camping">
+                            Glamping dan bumi perkemahan
+                        </li>
+
+                        <li data-i18n="future_aviary">
+                            Kebun binatang mini atau aviary
+                        </li>
+
+                        <li data-i18n="future_harvesting">
+                            Wisata petik sayur
+                        </li>
+
+                        <li data-i18n="future_offroad">
+                            Area cross atau off-road
+                        </li>
+                    </ul>
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= BUKU TAMU DAN ULASAN ================= -->
+
+    <section
+        id="buku-tamu"
+        class="visitor-feedback smart-section"
+    >
+
+        <div class="container">
+
+            <div
+                class="smart-title"
+                data-aos="fade-up"
+            >
+                <span
+                    class="smart-label"
+                    data-i18n="visitor_label"
+                >
+                    Partisipasi Pengunjung
+                </span>
+
+                <h2 data-i18n="visitor_title">
+                    Buku Tamu dan Ulasan Pengunjung
+                </h2>
+
+                <p data-i18n="visitor_subtitle">
+                    Catat kunjungan Anda dan bagikan pengalaman
+                    untuk membantu pengembangan Agroforestri Dangilo.
+                </p>
+            </div>
+
+            <div class="visitor-feedback-grid">
+
+                <article
+                    class="visitor-feedback-card"
+                    data-aos="fade-right"
+                >
+                    <div
+                        class="visitor-feedback-icon"
+                        aria-hidden="true"
+                    >
+                        📖
+                    </div>
+
+                    <h3 data-i18n="guestbook_title">
+                        Buku Tamu Digital
+                    </h3>
+
+                    <p data-i18n="guestbook_description">
+                        Isi buku tamu sebagai bagian dari pendataan
+                        kunjungan wisatawan Agroforestri Dangilo.
+                    </p>
+
+                    <a
+                        href="https://docs.google.com/forms/d/e/1FAIpQLScA_8cKNX9Gq6AmZL_aJZKHYj149BAeZKEWi22BLBFE1mw0Kw/viewform?usp=publish-editor"
+                        class="visitor-feedback-button"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-i18n="guestbook_button"
+                    >
+                        📖 Isi Buku Tamu
+                    </a>
+                </article>
+
+                <article
+                    class="visitor-feedback-card review-card"
+                    data-aos="fade-left"
+                >
+                    <div
+                        class="visitor-feedback-icon"
+                        aria-hidden="true"
+                    >
+                        ⭐
+                    </div>
+
+                    <h3 data-i18n="review_title">
+                        Ulasan Pengunjung
+                    </h3>
+
+                    <p data-i18n="review_description">
+                        Berikan penilaian, kritik, dan saran untuk
+                        membantu pengelola meningkatkan pelayanan,
+                        fasilitas, dan pengalaman wisata.
+                    </p>
+
+                    <a
+                        href="https://docs.google.com/forms/d/e/1FAIpQLScCb1_VYLiOQxRX-k6U7Y-OoHNLM_gqgvf6iBnywJ3trBMhOA/viewform?usp=publish-editor"
+                        class="visitor-feedback-button review-button"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-i18n="review_button"
+                    >
+                        ⭐ Berikan Ulasan
+                    </a>
+                </article>
+
+            </div>
+
+            <p
+                class="visitor-privacy-note"
+                data-i18n="visitor_privacy_note"
+            >
+                Data yang diberikan hanya digunakan untuk pendataan
+                dan evaluasi pengembangan Agroforestri Dangilo.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- ================= CTA ================= -->
+
+    <section class="smart-tourism-cta">
+
+        <div
+            class="container"
+            data-aos="zoom-in"
+        >
+            <span
+                class="smart-label light-label"
+                data-i18n="cta_label"
+            >
+                Jelajahi sebelum berkunjung
+            </span>
+
+            <h2 data-i18n="cta_title">
+                Mulai Pengalaman Smart Tourism Dangilo
+            </h2>
+
+            <p data-i18n="cta_description">
+                Lihat peta kawasan, pilih titik wisata,
+                dan nikmati panorama 360° langsung dari perangkatmu.
+            </p>
+
+            <div class="cta-buttons">
+
+                <a
+                    href="map.html"
+                    class="white-button"
+                    data-i18n="cta_virtual_tour"
+                >
+                    🌍 Buka Virtual Tour
+                </a>
+
+                <a
+                    href="#"
+                    class="outline-white-button"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-wa-number="6285607777458"
+                    data-wa-id="Halo, saya ingin bertanya mengenai informasi kunjungan ke Agroforestri Dangilo."
+                    data-wa-en="Hello, I would like to ask for visitor information about Dangilo Agroforestry."
+                    data-i18n="cta_contact"
+                >
+                    💬 Hubungi Pengelola
+                </a>
+
+                <button
+                    id="shareWebsite"
+                    class="outline-white-button"
+                    type="button"
+                    data-i18n="cta_share"
+                >
+                    🔗 Bagikan Website
+                </button>
+
+            </div>
+
+            <p
+                id="shareMessage"
+                class="share-message"
+                aria-live="polite"
+            ></p>
+        </div>
+
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+
+        <div class="footer-container">
+
+            <h2>
+                Agroforestri Dangilo Smart Tourism
+            </h2>
+
+            <p data-i18n="footer_description">
+                Media informasi, promosi, dan Virtual Tour 360°
+                destinasi Agroforestri Dangilo, Desa Hargomulyo,
+                Kecamatan Kedewan, Kabupaten Bojonegoro.
+            </p>
+
+            <div class="footer-menu">
+
+                <a
+                    href="#buku-tamu"
+                    data-i18n="nav_guestbook"
+                >
+                    Buku Tamu
+                </a>
+
+                <a
+                    href="map.html"
+                    data-i18n="nav_virtual_tour"
+                >
+                    Virtual Tour
+                </a>
+
+                <a
+                    href="galeri.html"
+                    data-i18n="nav_gallery"
+                >
+                    Galeri
+                </a>
+
+                <a href="katalog.html">
+                    Katalog Kuliner
+                </a>
+
+                <a
+                    href="kontak.html"
+                    data-i18n="nav_contact"
+                >
+                    Kontak
+                </a>
+
+                <a
+                    href="https://maps.google.com/?q=Agroforestri+Dangilo+Bojonegoro"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Google Maps
+                </a>
+
+            </div>
+
+            <hr>
+
+           <p>
+                © 2026 Agroforestri Dangilo
+            </p>
+
+            <p
+                class="footer-project-identity"
+                data-i18n="footer_credit"
+                >
+                Dikembangkan oleh K3 KKM IKIP PGRI Bojonegoro 2026
+                sebagai media Smart Tourism dan promosi wisata.
+            </p>
+
+        </div>
+
+    </footer>
+
+    <!-- Tombol Kembali ke Atas -->
+
+    <button
+        id="topBtn"
+        type="button"
+        aria-label="Kembali ke atas"
+        data-i18n-aria-label="back_to_top"
+    >
+        ↑
+    </button>
+
+    <!-- JavaScript Utama -->
+
+    <script src="js/script.js"></script>
+
+    <!-- AOS Animation -->
+
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+    <script>
+        if (window.AOS) {
+            AOS.init({
+                duration: 900,
+                once: true,
+                offset: 80
+            });
+        }
+    </script>
+
+</body>
+
+</html>

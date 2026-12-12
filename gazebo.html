@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Gazebo | Agroforestri Dangilo
+    </title>
+
+    <meta
+        name="description"
+        content="Virtual Tour 360° Gazebo Agroforestri Dangilo."
+    >
+
+    <!-- Google Font -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- CSS utama -->
+
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+
+    <!-- CSS Pannellum -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/pannellum@2.5.7/build/pannellum.css"
+    >
+
+</head>
+
+<body
+    data-title-key="meta_gazebo_title"
+    data-description-key="meta_gazebo_description"
+>
+
+    <!-- Tombol kembali -->
+
+    <a
+        href="map.html"
+        class="back-btn"
+        data-i18n="back_map"
+    >
+        ← Kembali ke Peta
+    </a>
+
+    <!-- Tombol bahasa -->
+
+    <div
+        class="page-language-switcher language-switcher"
+        aria-label="Pilihan bahasa"
+    >
+
+        <button
+            type="button"
+            class="language-button"
+            data-language="id"
+            aria-label="Gunakan Bahasa Indonesia"
+        >
+            ID
+        </button>
+
+        <button
+            type="button"
+            class="language-button"
+            data-language="en"
+            aria-label="Use English"
+        >
+            EN
+        </button>
+
+    </div>
+
+    <!-- Halaman panorama -->
+
+    <section class="tour-page">
+
+        <h1 data-i18n="gazebo_title">
+            Gazebo Agroforestri Dangilo
+        </h1>
+
+        <p data-i18n="gazebo_description">
+            Tempat bersantai sambil menikmati panorama alam
+            Agroforestri Dangilo. Klik dan geser panorama
+            untuk melihat area sekitar.
+        </p>
+
+        <div
+            id="panorama"
+            role="img"
+            aria-label="Gazebo Agroforestri Dangilo"
+            data-i18n-aria-label="gazebo_title"
+        ></div>
+
+        <p
+            class="panorama-help"
+            data-i18n="panorama_help"
+        >
+            Gunakan mouse atau sentuhan untuk menggeser pandangan.
+            Gunakan tombol + dan − untuk memperbesar atau memperkecil.
+        </p>
+
+    </section>
+
+    <!-- Pannellum -->
+
+    <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.7/build/pannellum.js"></script>
+
+    <!-- JavaScript utama -->
+
+    <script src="js/script.js"></script>
+
+    <!-- Pengaturan panorama -->
+
+    <script>
+
+        pannellum.viewer("panorama", {
+
+            type: "equirectangular",
+
+            panorama: "assets/panorama/gazebo.jpg",
+
+            autoLoad: true,
+
+            autoRotate: -1,
+
+            showControls: true,
+
+            compass: false
+
+        });
+
+    </script>
+
+</body>
+
+</html>

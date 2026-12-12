@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Agroforestri Dangilo | Memuat
+    </title>
+
+    <meta
+        name="description"
+        content="Halaman pembuka Smart Tourism Agroforestri Dangilo."
+    >
+
+    <!-- Google Font -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- CSS utama -->
+
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+
+</head>
+
+<body
+    class="loading-page"
+    data-title-key="meta_loading_title"
+    data-description-key="meta_loading_description"
+>
+
+    <!-- Pilihan bahasa -->
+
+    <div
+        class="page-language-switcher language-switcher loading-language"
+        aria-label="Pilihan bahasa"
+    >
+
+        <button
+            type="button"
+            class="language-button"
+            data-language="id"
+            aria-label="Gunakan Bahasa Indonesia"
+        >
+            ID
+        </button>
+
+        <button
+            type="button"
+            class="language-button"
+            data-language="en"
+            aria-label="Use English"
+        >
+            EN
+        </button>
+
+    </div>
+
+    <!-- Konten loading -->
+
+    <div class="loading-content">
+
+        <h1>
+            Agroforestri Dangilo
+        </h1>
+
+        <p data-i18n="loading_tour">
+            Virtual Tour Wisata
+        </p>
+
+        <div
+            class="loader"
+            aria-hidden="true"
+        ></div>
+
+    </div>
+
+    <!-- JavaScript utama -->
+
+    <script src="js/script.js"></script>
+
+    <!-- Berpindah ke halaman utama setelah 2 detik -->
+
+    <script>
+
+        window.setTimeout(function () {
+
+            window.location.replace(
+                "index.html?fromLoading=1"
+            );
+
+        }, 2000);
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Katalog Outlet Kuliner | Agroforestri Smart Tourism
+    </title>
+
+    <meta
+        name="description"
+        content="Katalog outlet kuliner UMKM beserta daftar makanan dan minuman di sekitar Agroforestri Dangilo."
+    >
+
+    <!-- Google Font -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- CSS utama -->
+
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+
+</head>
+
+<body>
+
+    <!-- Tombol kembali -->
+
+    <a
+        href="index.html"
+        class="back-btn"
+    >
+        ← Kembali ke Beranda
+    </a>
+
+
+    <!-- Halaman katalog -->
+
+    <main class="catalog-page">
+
+        <!-- Judul katalog -->
+
+        <section class="catalog-header">
+
+            <span class="smart-label">
+                Kuliner masyarakat
+            </span>
+
+            <h1>
+                Katalog Outlet Kuliner UMKM
+            </h1>
+
+            <p>
+                Temukan outlet makanan dan minuman milik
+                pelaku UMKM di sekitar Agroforestri Dangilo,
+                lengkap dengan daftar menu, harga,
+                lokasi, dan kontak pemesanannya.
+            </p>
+
+        </section>
+
+
+        <!-- Kolom pencarian -->
+
+        <section class="catalog-tools">
+
+            <label
+                for="catalogSearch"
+                class="sr-only"
+            >
+                Cari outlet atau nama menu
+            </label>
+
+            <input
+                type="search"
+                id="catalogSearch"
+                class="catalog-search"
+                placeholder="Cari nama outlet atau menu..."
+                autocomplete="off"
+            >
+
+            <p
+                id="catalogResultInfo"
+                class="catalog-result-info"
+                aria-live="polite"
+            ></p>
+
+        </section>
+
+
+        <!-- Tempat outlet ditampilkan -->
+
+        <section
+            id="catalogGrid"
+            class="catalog-grid"
+            aria-live="polite"
+        ></section>
+
+
+        <!-- Pesan ketika outlet tidak ditemukan -->
+
+        <p
+            id="catalogEmpty"
+            class="catalog-empty"
+            hidden
+        >
+            Outlet atau menu yang dicari belum tersedia.
+        </p>
+
+
+        <!-- Cara memesan -->
+
+        <section class="catalog-order-guide">
+
+            <h2>
+                Cara Memesan dari Outlet
+            </h2>
+
+            <ol>
+
+                <li>
+                    Pilih outlet yang ingin dipesan.
+                </li>
+
+                <li>
+                    Lihat daftar makanan dan minuman
+                    yang tersedia di outlet tersebut.
+                </li>
+
+                <li>
+                    Klik tombol
+                    <strong>Pesan ke Outlet via WhatsApp</strong>.
+                </li>
+
+                <li>
+                    Tuliskan nama menu, jumlah pesanan,
+                    tanggal, dan waktu pengambilan.
+                </li>
+
+                <li>
+                    Tunggu konfirmasi ketersediaan
+                    dari pemilik outlet.
+                </li>
+
+                <li>
+                    Pembayaran dilakukan langsung
+                    kepada penjual.
+                </li>
+
+            </ol>
+
+            <p>
+                Harga, menu, jam buka, dan ketersediaan
+                dapat berubah. Konfirmasikan pesanan
+                langsung kepada pemilik outlet melalui WhatsApp.
+            </p>
+
+        </section>
+
+
+        <!-- Informasi katalog -->
+
+        <section class="catalog-information">
+
+            <h2>
+                Tentang Katalog Outlet UMKM
+            </h2>
+
+            <p>
+                Katalog ini dibuat untuk membantu memperkenalkan
+                outlet kuliner milik masyarakat di sekitar
+                Agroforestri Dangilo.
+            </p>
+
+            <p>
+                Setiap kartu menampilkan satu outlet beserta
+                daftar makanan dan minuman yang dijual,
+                harga menu, lokasi, jam buka,
+                dan kontak pemesanannya.
+            </p>
+
+            <p>
+                Website hanya berfungsi sebagai media informasi
+                dan penghubung antara calon pembeli dengan penjual.
+                Pemesanan, pembayaran, dan pengambilan pesanan
+                dikonfirmasi langsung melalui WhatsApp.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+
+    <footer class="footer">
+
+        <div class="footer-container">
+
+            <h2>
+                Agroforestri Smart Tourism
+            </h2>
+
+            <p>
+                Katalog outlet kuliner UMKM beserta daftar
+                makanan dan minuman di sekitar
+                Agroforestri Dangilo.
+            </p>
+
+            <hr>
+
+            <p>
+                © 2026 Agroforestri Dangilo
+            </p>
+
+            <p class="footer-project-identity">
+                Dikembangkan oleh K3 KKM IKIP PGRI
+                Bojonegoro 2026.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JavaScript katalog -->
+
+    <script src="js/katalog.js"></script>
+
+</body>
+
+</html>
