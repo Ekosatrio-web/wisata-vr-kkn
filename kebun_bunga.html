@@ -157,27 +157,6 @@
 
     </script>
 
-    <!-- Kotak uji misi (sementara, hanya untuk tes kode) -->
-
-    <div id="misi-box" style="position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:#fff; border-radius:12px; padding:16px; box-shadow:0 4px 12px rgba(0,0,0,0.25); max-width:90%; width:360px; font-family:sans-serif; z-index:999;">
-        <p id="misi-soal" style="margin:0 0 10px 0; font-size:15px;"></p>
-        <input id="misi-jawaban" type="text" placeholder="Tulis jawabanmu, contoh: 16" style="width:100%; padding:8px; box-sizing:border-box;">
-        <button id="misi-kirim" type="button" style="margin-top:8px; padding:8px 14px; width:100%;">Jawab</button>
-        <p id="misi-hasil" style="margin:10px 0 0 0; font-size:14px;"></p>
-    </div>
-
-    <script src="js/misi.js"></script>
-
-    <script>
-        document.getElementById("misi-soal").textContent = titik2.soal;
-
-        document.getElementById("misi-kirim").addEventListener("click", function () {
-            var jawabanUser = document.getElementById("misi-jawaban").value.replace(",", ".");
-            var hasil = cekJawabanTitik2(jawabanUser);
-            document.getElementById("misi-hasil").textContent = hasil.pesan;
-        });
-    </script>
-
 </body>
 
 </html>
