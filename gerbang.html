@@ -269,31 +269,64 @@
     </div>
 
     <script>
-        (function () {
+    (function () {
 
-            const jawabanBenar = 4.5;
-            const petunjuk = "Luas persegi panjang = panjang × lebar";
+        const KUNCI = "kkn_progres_gerbang";
+        const jawabanBenar = 4.5;
+        const petunjuk = "Luas persegi panjang = panjang × lebar";
+        const SKOR_BENAR = 10;
 
-            document.getElementById("misi-kirim").addEventListener("click", function () {
+        function bacaProgres() {
+            try {
+                return JSON.parse(localStorage.getItem(KUNCI)) ||
+                    { titik1Selesai: false, skor: 0 };
+            } catch (e) {
+                return { titik1Selesai: false, skor: 0 };
+            }
+        }
 
-                const teks = document.getElementById("misi-jawaban").value.trim().replace(",", ".");
-                const angka = Number(teks);
-                const hasil = document.getElementById("misi-hasil");
+        function simpanProgres(data) {
+            try {
+                localStorage.setItem(KUNCI, JSON.stringify(data));
+            } catch (e) {
+                console.error("Progres tidak dapat disimpan:", e);
+            }
+        }
 
-                if (teks === "" || isNaN(angka)) {
-                    hasil.textContent = "Tulis jawaban berupa angka, contoh: 4,5";
-                    return;
-                }
+        const progres = bacaProgres();
+        const hasil = document.getElementById("misi-hasil");
 
-                if (Math.abs(angka - jawabanBenar) < 0.001) {
-                    hasil.textContent = "Benar! Lanjut ke titik berikutnya.";
-                } else {
-                    hasil.textContent = "Belum tepat. " + petunjuk;
-                }
+        if (progres.titik1Selesai) {
+            hasil.textContent = "Titik ini sudah selesai. Skor kamu: " + progres.skor;
+        }
 
-            });
+        document.getElementById("misi-kirim").addEventListener("click", function () {
 
-        })();
+            const teks = document.getElementById("misi-jawaban").value.trim().replace(",", ".");
+            const angka = Number(teks);
+
+            if (progres.titik1Selesai) {
+                hasil.textContent = "Titik ini sudah selesai. Skor kamu: " + progres.skor;
+                return;
+            }
+
+            if (teks === "" || isNaN(angka)) {
+                hasil.textContent = "Tulis jawaban berupa angka, contoh: 4,5";
+                return;
+            }
+
+            if (Math.abs(angka - jawabanBenar) < 0.001) {
+                progres.titik1Selesai = true;
+                progres.skor = SKOR_BENAR;
+                simpanProgres(progres);
+                hasil.textContent = "Benar! Skor kamu: " + progres.skor + ". Lanjut ke titik berikutnya.";
+            } else {
+                hasil.textContent = "Belum tepat. " + petunjuk;
+            }
+
+        });
+
+    })();
     </script>
 
 </body>
