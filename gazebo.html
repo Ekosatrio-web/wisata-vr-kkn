@@ -10,9 +10,7 @@
         content="width=device-width, initial-scale=1.0"
     >
 
-    <title>
-        Gazebo | Agroforestri Dangilo
-    </title>
+    <title>Gazebo | Agroforestri Dangilo</title>
 
     <meta
         name="description"
@@ -51,12 +49,42 @@
         href="https://cdn.jsdelivr.net/npm/pannellum@2.5.7/build/pannellum.css"
     >
 
+    <!-- Gaya hotspot -->
+
+    <style>
+        .papan-hotspot {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: rgba(46, 125, 50, 0.85);
+            border: 3px solid #ffffff;
+            box-shadow: 0 0 0 0 rgba(46, 125, 50, 0.7);
+            animation: papan-berkedip 1.6s infinite;
+            cursor: pointer;
+        }
+
+        @keyframes papan-berkedip {
+            0%   { box-shadow: 0 0 0 0 rgba(46, 125, 50, 0.7); }
+            70%  { box-shadow: 0 0 0 14px rgba(46, 125, 50, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(46, 125, 50, 0); }
+        }
+
+        .papan-hotspot::after {
+            content: "?";
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            font-family: sans-serif;
+        }
+    </style>
+
 </head>
 
-<body
-    data-title-key="meta_gazebo_title"
-    data-description-key="meta_gazebo_description"
->
+<body>
 
     <!-- Tombol kembali -->
 
@@ -95,38 +123,54 @@
 
     </div>
 
-    <!-- Halaman panorama -->
+    <!-- Halaman Virtual Tour -->
 
-    <section class="tour-page">
+    <main class="tour-page">
 
-        <h1 data-i18n="gazebo_title">
+        <h1>
             Gazebo Agroforestri Dangilo
         </h1>
 
-        <p data-i18n="gazebo_description">
+        <p>
             Tempat bersantai sambil menikmati panorama alam
-            Agroforestri Dangilo. Klik dan geser panorama
-            untuk melihat area sekitar.
+            Agroforestri Dangilo. Klik dan geser panorama untuk
+            melihat area sekitar.
         </p>
+
+        <!-- Panorama 360 -->
 
         <div
             id="panorama"
-            role="img"
-            aria-label="Gazebo Agroforestri Dangilo"
-            data-i18n-aria-label="gazebo_title"
+            aria-label="Panorama 360 derajat Gazebo Agroforestri Dangilo"
         ></div>
 
-        <p
-            class="panorama-help"
-            data-i18n="panorama_help"
-        >
+        <p class="panorama-help">
             Gunakan mouse atau sentuhan untuk menggeser pandangan.
             Gunakan tombol + dan − untuk memperbesar atau memperkecil.
+            Klik tanda hijau di atap gazebo untuk menjawab tantangan.
         </p>
 
-    </section>
+    </main>
 
-    <!-- Pannellum -->
+    <!-- Kotak misi: muncul hanya setelah hotspot diklik -->
+
+    <div
+        id="misi-box"
+        style="display:none; position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:#fff; border-radius:12px; padding:16px; box-shadow:0 4px 12px rgba(0,0,0,0.25); max-width:90%; width:360px; font-family:sans-serif; z-index:999;"
+    >
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <strong style="font-size:14px;">Tantangan: Atap Gazebo</strong>
+            <button id="misi-tutup" type="button" style="border:none; background:none; font-size:18px; cursor:pointer;">×</button>
+        </div>
+        <p id="misi-soal" style="margin:0 0 10px 0; font-size:15px;">
+            Atap gazebo berbentuk trapesium dengan sisi sejajar 6 m dan 4 m, serta tinggi 3 m. Berapa luas atap tersebut?
+        </p>
+        <input id="misi-jawaban" type="text" placeholder="Tulis jawabanmu, contoh: 15" style="width:100%; padding:8px; box-sizing:border-box;">
+        <button id="misi-kirim" type="button" style="margin-top:8px; padding:8px 14px; width:100%;">Jawab</button>
+        <p id="misi-hasil" style="margin:10px 0 0 0; font-size:14px;"></p>
+    </div>
+
+    <!-- JavaScript Pannellum -->
 
     <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.7/build/pannellum.js"></script>
 
@@ -134,25 +178,201 @@
 
     <script src="js/script.js"></script>
 
-    <!-- Pengaturan panorama -->
+    <!-- Panorama, hotspot, dan misi -->
 
     <script>
 
-        pannellum.viewer("panorama", {
+        document.addEventListener(
+            "DOMContentLoaded",
+            function () {
 
-            type: "equirectangular",
+                /* ===== PENGATURAN HOTSPOT (bisa disesuaikan) ===== */
 
-            panorama: "assets/panorama/gazebo.jpg",
+                // pitch = atas bawah (positif = ke atas, negatif = ke bawah)
+                // yaw   = kiri kanan (positif = ke kanan, negatif = ke kiri)
+                const HOTSPOT = {
+                    pitch: 30,
+                    yaw: 45
+                };
 
-            autoLoad: true,
+                const KUNCI = "kkn_progres_gazebo";
+                const JAWABAN_BENAR = 15;
+                const PETUNJUK = "Luas trapesium = ½ × (sisi sejajar 1 + sisi sejajar 2) × tinggi";
+                const SKOR_BENAR = 10;
 
-            autoRotate: -1,
+                /* ===== PROGRES (localStorage) ===== */
 
-            showControls: true,
+                function bacaProgres() {
+                    try {
+                        return JSON.parse(localStorage.getItem(KUNCI)) ||
+                            { titikSelesai: false, skor: 0 };
+                    } catch (e) {
+                        return { titikSelesai: false, skor: 0 };
+                    }
+                }
 
-            compass: false
+                function simpanProgres(data) {
+                    try {
+                        localStorage.setItem(KUNCI, JSON.stringify(data));
+                    } catch (e) {
+                        console.error("Progres tidak dapat disimpan:", e);
+                    }
+                }
 
-        });
+                const progres = bacaProgres();
+
+                /* ===== KOTAK MISI ===== */
+
+                const misiBox = document.getElementById("misi-box");
+                const misiHasil = document.getElementById("misi-hasil");
+                const misiJawaban = document.getElementById("misi-jawaban");
+
+                function bukaMisi() {
+                    misiBox.style.display = "block";
+                    if (progres.titikSelesai) {
+                        misiHasil.textContent = "Titik ini sudah selesai. Skor kamu: " + progres.skor;
+                    } else {
+                        misiHasil.textContent = "";
+                    }
+                    misiJawaban.focus();
+                }
+
+                document.getElementById("misi-tutup").addEventListener("click", function () {
+                    misiBox.style.display = "none";
+                });
+
+                document.getElementById("misi-kirim").addEventListener("click", function () {
+
+                    const teks = misiJawaban.value.trim().replace(",", ".");
+                    const angka = Number(teks);
+
+                    if (progres.titikSelesai) {
+                        misiHasil.textContent = "Titik ini sudah selesai. Skor kamu: " + progres.skor;
+                        return;
+                    }
+
+                    if (teks === "" || isNaN(angka)) {
+                        misiHasil.textContent = "Tulis jawaban berupa angka, contoh: 15";
+                        return;
+                    }
+
+                    if (Math.abs(angka - JAWABAN_BENAR) < 0.001) {
+                        progres.titikSelesai = true;
+                        progres.skor = SKOR_BENAR;
+                        simpanProgres(progres);
+                        misiHasil.textContent = "Benar! Skor kamu: " + progres.skor + ". Lanjut ke titik berikutnya.";
+                    } else {
+                        misiHasil.textContent = "Belum tepat. " + PETUNJUK;
+                    }
+
+                });
+
+                /* ===== PANORAMA ===== */
+
+                const panoramaElement = document.getElementById("panorama");
+
+                if (!panoramaElement) {
+                    console.error("Elemen panorama tidak ditemukan.");
+                    return;
+                }
+
+                if (typeof window.pannellum === "undefined") {
+                    console.error("Pannellum gagal dimuat.");
+                    panoramaElement.innerHTML = `
+                        <div style="
+                            height:100%;
+                            display:flex;
+                            justify-content:center;
+                            align-items:center;
+                            padding:30px;
+                            color:#b00020;
+                            text-align:center;
+                        ">
+                            Virtual Tour gagal dimuat.
+                            Periksa koneksi internet.
+                        </div>
+                    `;
+                    return;
+                }
+
+                try {
+
+                    const viewer = window.pannellum.viewer(
+                        "panorama",
+                        {
+                            type: "equirectangular",
+
+                            panorama:
+                                "assets/panorama/gazebo.jpg",
+
+                            autoLoad: true,
+
+                            showControls: true,
+
+                            showZoomCtrl: true,
+
+                            showFullscreenCtrl: true,
+
+                            keyboardZoom: true,
+
+                            mouseZoom: true,
+
+                            draggable: true,
+
+                            compass: false,
+
+                            hfov: 100,
+
+                            minHfov: 50,
+
+                            maxHfov: 120,
+
+                            hotSpots: [
+                                {
+                                    pitch: HOTSPOT.pitch,
+                                    yaw: HOTSPOT.yaw,
+                                    type: "info",
+                                    cssClass: "papan-hotspot",
+                                    text: "Atap gazebo: klik untuk tantangan",
+                                    clickHandlerFunc: bukaMisi
+                                }
+                            ]
+                        }
+                    );
+
+                    /* Bantuan mengatur posisi hotspot:
+                       buka F12 > Console, lalu klik tepat di tengah atap.
+                       Catat angka pitch dan yaw yang muncul, lalu ganti
+                       nilai HOTSPOT di atas. */
+
+                    viewer.on("mousedown", function (event) {
+                        const koordinat = viewer.mouseEventToCoords(event);
+                        console.log("pitch:", koordinat[0].toFixed(1), "yaw:", koordinat[1].toFixed(1));
+                    });
+
+                } catch (error) {
+
+                    console.error("Panorama gagal dijalankan:", error);
+
+                    panoramaElement.innerHTML = `
+                        <div style="
+                            height:100%;
+                            display:flex;
+                            justify-content:center;
+                            align-items:center;
+                            padding:30px;
+                            color:#b00020;
+                            text-align:center;
+                        ">
+                            Panorama gagal ditampilkan.
+                            Periksa nama dan lokasi file gazebo.jpg.
+                        </div>
+                    `;
+
+                }
+
+            }
+        );
 
     </script>
 
